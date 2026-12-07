@@ -1,0 +1,354 @@
+/* =====================================================================
+   Event Scheduler — "Nebula" space theme
+   Tailwind CSS v4 + DaisyUI v5. Imported once in src/main.jsx.
+
+   How to use it in your components:
+   - DaisyUI components work out of the box and pick up the theme colours:
+       btn btn-primary | btn btn-secondary | btn btn-ghost
+       card | input | textarea | select | alert alert-error | loading
+   - Theme colours as Tailwind classes:
+       bg-base-100 / bg-base-200 / text-base-content
+       text-primary (cyan) / text-secondary (violet) / text-accent (pink)
+   - Extra space utilities defined below:
+       font-display   Orbitron headline font
+       glass          frosted translucent panel (header, forms, cards)
+       glow-hover     lifts and glows on hover/focus (cards, links)
+       neon-text      glowing gradient text (page titles, logo)
+       neon-border    animated gradient border
+       float          slow floating animation
+   - Plain <button>, <input>, <textarea>, <select> and text links without
+     classes are styled too (outlined neon), so nothing looks unstyled.
+   - Ready-made design components in src/components/ui/:
+       AppHeader       shared header with hamburger menu (nav, actions)
+       EventCardShell  event card with date badge
+       Form            FormCard + FormField for create/edit/sign-in forms
+   ===================================================================== */
+
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: nebula --default;
+}
+
+@plugin "daisyui/theme" {
+  name: "nebula";
+  default: true;
+  color-scheme: dark;
+
+  --color-base-100: oklch(16% 0.04 275);
+  --color-base-200: oklch(20% 0.05 275);
+  --color-base-300: oklch(26% 0.06 275);
+  --color-base-content: oklch(92% 0.02 260);
+
+  --color-primary: oklch(82% 0.15 200);
+  --color-primary-content: oklch(18% 0.05 240);
+  --color-secondary: oklch(65% 0.22 300);
+  --color-secondary-content: oklch(97% 0.01 300);
+  --color-accent: oklch(72% 0.22 350);
+  --color-accent-content: oklch(18% 0.05 350);
+  --color-neutral: oklch(30% 0.05 275);
+  --color-neutral-content: oklch(92% 0.02 260);
+
+  --color-info: oklch(75% 0.13 230);
+  --color-info-content: oklch(18% 0.05 230);
+  --color-success: oklch(78% 0.17 160);
+  --color-success-content: oklch(18% 0.05 160);
+  --color-warning: oklch(83% 0.16 85);
+  --color-warning-content: oklch(20% 0.05 85);
+  --color-error: oklch(68% 0.21 20);
+  --color-error-content: oklch(97% 0.01 20);
+
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Orbitron", "Inter", ui-sans-serif, sans-serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+}
+
+/* ---------- Page background: nebula glow + drifting starfield ---------- */
+
+@layer base {
+  html {
+    background-color: var(--color-base-100);
+  }
+
+  body {
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    color: var(--color-base-content);
+    background:
+      radial-gradient(ellipse at 15% 10%, oklch(45% 0.18 300 / 0.35), transparent 50%),
+      radial-gradient(ellipse at 85% 30%, oklch(55% 0.15 210 / 0.25), transparent 45%),
+      radial-gradient(ellipse at 50% 100%, oklch(45% 0.2 350 / 0.2), transparent 55%),
+      var(--color-base-100);
+    background-attachment: fixed;
+  }
+
+  /* Two star layers that drift at different speeds (parallax). */
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    z-index: -1;
+    pointer-events: none;
+    background-repeat: repeat;
+  }
+
+  body::before {
+    background-image:
+      radial-gradient(1px 1px at 20px 30px, white, transparent),
+      radial-gradient(1px 1px at 120px 80px, white, transparent),
+      radial-gradient(1px 1px at 200px 160px, oklch(90% 0.05 200), transparent),
+      radial-gradient(1px 1px at 60px 190px, white, transparent);
+    background-size: 240px 240px;
+    opacity: 0.6;
+    animation: drift 180s linear infinite;
+  }
+
+  body::after {
+    background-image:
+      radial-gradient(1.5px 1.5px at 50px 60px, white, transparent),
+      radial-gradient(2px 2px at 300px 220px, oklch(85% 0.12 300), transparent),
+      radial-gradient(1.5px 1.5px at 180px 340px, oklch(90% 0.1 200), transparent);
+    background-size: 400px 400px;
+    opacity: 0.8;
+    animation: drift 90s linear infinite, twinkle 4s ease-in-out infinite alternate;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0.04em;
+  }
+
+  ::selection {
+    background: oklch(82% 0.15 200 / 0.4);
+  }
+
+  /* ----- Plain elements without DaisyUI classes still look on-theme ----- */
+
+  /* Buttons: outlined neon. Use "btn btn-primary" for the main action. */
+  :where(button, input[type="submit"], input[type="button"], input[type="reset"]):not(.btn) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid oklch(82% 0.15 200 / 0.6);
+    border-radius: var(--radius-field);
+    background: oklch(82% 0.15 200 / 0.06);
+    color: var(--color-primary);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background: oklch(82% 0.15 200 / 0.15);
+      box-shadow: 0 0 18px oklch(82% 0.15 200 / 0.45);
+    }
+    &:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+
+  /* Text fields, textareas, selects. Skips DaisyUI's .input/.textarea/.select
+     and inputs nested inside them. */
+  :where(
+      input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"], [type="submit"], [type="button"], [type="reset"]),
+      textarea,
+      select
+    ):not(.input, .textarea, .select, .input *, .textarea *, .select *) {
+    padding: 0.55rem 0.8rem;
+    border: 1px solid oklch(92% 0.02 260 / 0.2);
+    border-radius: var(--radius-field);
+    background: oklch(20% 0.05 275 / 0.6);
+    color: var(--color-base-content);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &::placeholder {
+      color: oklch(92% 0.02 260 / 0.4);
+    }
+    &:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px oklch(82% 0.15 200 / 0.25);
+    }
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  textarea:not(.textarea) {
+    min-height: 6rem;
+  }
+
+  /* Checkboxes, radios, range sliders pick up the theme colour. */
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"] {
+    accent-color: var(--color-primary);
+  }
+
+  /* Inline text links, e.g. "No account yet? Sign up". */
+  :where(p, small, label, .alert) a:not([class]) {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-color: oklch(82% 0.15 200 / 0.4);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s ease;
+
+    &:hover {
+      text-decoration-color: var(--color-primary);
+    }
+  }
+}
+
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-240px, -480px, 0); }
+}
+
+@keyframes twinkle {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+
+@keyframes border-spin {
+  to { --neon-angle: 360deg; }
+}
+
+@property --neon-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* ---------- Reusable space utilities ---------- */
+
+@utility glass {
+  background: oklch(22% 0.05 275 / 0.55);
+  border: 1px solid oklch(80% 0.1 220 / 0.15);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 8px 32px oklch(5% 0.02 275 / 0.5);
+}
+
+@utility glow-hover {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-4px) scale(1.01);
+    border-color: oklch(82% 0.15 200 / 0.6);
+    box-shadow:
+      0 0 0 1px oklch(82% 0.15 200 / 0.4),
+      0 0 24px oklch(82% 0.15 200 / 0.35),
+      0 0 60px oklch(65% 0.22 300 / 0.25);
+  }
+}
+
+@utility neon-text {
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-accent));
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 12px oklch(82% 0.15 200 / 0.45));
+}
+
+@utility neon-border {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--color-base-200), var(--color-base-200)) padding-box,
+    conic-gradient(from var(--neon-angle), var(--color-primary), var(--color-secondary), var(--color-accent), var(--color-primary)) border-box;
+  animation: border-spin 4s linear infinite;
+}
+
+@utility float {
+  animation: var(--animate-float);
+}
+
+/* Glowing buttons on top of DaisyUI's .btn */
+@layer components {
+  .btn-primary,
+  .btn-secondary,
+  .btn-accent {
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .btn-primary:hover { box-shadow: 0 0 20px oklch(82% 0.15 200 / 0.6); }
+  .btn-secondary:hover { box-shadow: 0 0 20px oklch(65% 0.22 300 / 0.6); }
+  .btn-accent:hover { box-shadow: 0 0 20px oklch(72% 0.22 350 / 0.6); }
+  .btn:active { transform: scale(0.97); }
+
+  .input:focus,
+  .textarea:focus,
+  .select:focus {
+    box-shadow: 0 0 0 3px oklch(82% 0.15 200 / 0.25);
+  }
+
+  /* A card wrapped in a link glows when the link has keyboard focus. */
+  a:focus-visible > .glow-hover {
+    transform: translateY(-4px) scale(1.01);
+    border-color: oklch(82% 0.15 200 / 0.6);
+    box-shadow:
+      0 0 0 1px oklch(82% 0.15 200 / 0.4),
+      0 0 24px oklch(82% 0.15 200 / 0.35),
+      0 0 60px oklch(65% 0.22 300 / 0.25);
+  }
+  a:has(> .glow-hover) {
+    display: block;
+    border-radius: var(--radius-box);
+    outline-offset: 4px;
+  }
+
+  /* Header navigation: React Router's NavLink adds "active" to the current link. */
+  .menu li > a {
+    transition: color 0.2s ease, background-color 0.2s ease, text-shadow 0.2s ease;
+  }
+  .menu li > a:hover {
+    color: var(--color-primary);
+    text-shadow: 0 0 10px oklch(82% 0.15 200 / 0.6);
+  }
+  .menu li > a.active {
+    color: var(--color-primary);
+    background-color: oklch(82% 0.15 200 / 0.12);
+    box-shadow: inset 0 -2px 0 var(--color-primary);
+  }
+}
+
+/* Respect users who turn off animations in their OS. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
