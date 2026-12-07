@@ -8,3 +8,12 @@
 // FR029 - Sign out
 // Let the user sign out from the shared header. Clear the local session and
 // navigate away from any page that requires authentication.
+import { Outlet } from "react-router";
+export default function MainLayout() {
+  return (
+    <div>
+      <header>Event Scheduler</header>
+            <Outlet />
+    </div>
+  );
+}
