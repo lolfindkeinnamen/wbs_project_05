@@ -11,12 +11,14 @@
 import { BrowserRouter, Routes, Route } from "react-router";
 import MainLayout from "./layouts/MainLayout.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
+import HomePage from "./pages/HomePage.jsx"
+
 export default function App() {
       return (
     <BrowserRouter>
           <Routes>
             <Route path="/" element={<MainLayout />}>
-  <Route index element={<h1>Event Scheduler</h1>} />
+  <Route index element={<HomePage />}  />
   <Route path="events/:id" element={<h1>Event-Details</h1>} />
 </Route>
 <Route path="*" element={<NotFoundPage />} />

@@ -1,0 +1,14 @@
+{
+  "student": "danielciekalski",
+  "unlocks": [
+    {
+      "task": "FR011",
+      "at": "2026-12-07T16:25:33.240Z",
+      "route": "written",
+      "branch": "FR011-home-page",
+      "commits": [
+        "2f4ea3a1705ec34c4fb7a1872511566d676bcbc9"
+      ]
+    }
+  ]
+}
