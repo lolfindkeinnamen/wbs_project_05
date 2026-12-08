@@ -5,24 +5,37 @@
 // Load events from the API when the page starts, keep the result in React state,
 // handle failures, and display chronological event cards.
 
+// FR025 - Paginate the event list
+// Use the API's pagination data to load previous and next pages. Keep the
+// controls, loading state and visible event list in sync with each request.
+
 import { useState, useEffect } from "react";
 import EventCard from "../components/EventCard.jsx"
+import { API_BASE_URL } from "../lib/auth.js";
 
 const HomePage = () => {
-
 
     const [events, setEvents] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [page, setPage] = useState(1);
+    // Seiten-Infos aus der letzten erfolgreichen Antwort (null, bis die erste da ist)
+    const [pagination, setPagination] = useState(null);
 
     useEffect(() => {
 
-        const loadEvent = async () => {
+        const loadEvents = async () => {
             try {
-                const res = await fetch('http://localhost:3001/api/events?page=1&limit=10');
+                const res = await fetch(`${API_BASE_URL}/events?page=${page}&limit=10`);
                 if (!res.ok) throw new Error('Laden fehlgeschlagen');
                 const data = await res.json();
                 setEvents(data.results);          // Liste in den State
+                setPagination({
+                    currentPage: data.currentPage,
+                    totalPages: data.totalPages,
+                    hasNextPage: data.hasNextPage,
+                    hasPreviousPage: data.hasPreviousPage,
+                });
             } catch (err) {
                 setError(err.message);
             } finally {
@@ -30,31 +43,54 @@ const HomePage = () => {
             }
         };
 
-        loadEvent();                         // direkt aufrufen
+        setLoading(true);                          // neue Seite: wieder laden, alten Fehler weg
+        setError(null);
+        loadEvents();
 
-    }, []);
+    }, [page]);
+
     const sortedEvents = [...events].sort((a, b) => new Date(a.date) - new Date(b.date));
+
+    // Nur der Listenbereich wechselt zwischen Lädt / Fehler / Liste
+    let content;
     if (loading === true && error === null) {
-        return (<p>Lädt ...</p>);
+        content = <p>Lädt ...</p>;
     }
     else if (loading === false && error === null) {
-        return (<><h1>Events</h1> <div className='grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>{sortedEvents.map((event) => (
+        content = (<div className='grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>{sortedEvents.map((event) => (
             <EventCard key={event.id} event={event} />
         ))
-        }</div> </>);
+        }</div>);
     }
     else if (error) {
-        return (<p>Fetch der Daten nicht möglich</p>);
+        content = <p>Fetch der Daten nicht möglich</p>;
     }
 
-
+    return (<>
+        <h1>Events</h1>
+        {content}
+        {/* Knöpfe bleiben sichtbar, sind aber gesperrt, solange geladen wird */}
+        <nav className="mt-8 flex items-center justify-center gap-4" aria-label="Seiten">
+            <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => setPage((p) => p - 1)}
+                disabled={loading || !pagination?.hasPreviousPage}
+            >
+                Zurück
+            </button>
+            <span>Seite {page} von {pagination?.totalPages ?? "…"}</span>
+            <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => setPage((p) => p + 1)}
+                disabled={loading || !pagination?.hasNextPage}
+            >
+                Weiter
+            </button>
+        </nav>
+    </>);
 
 };
 
-
-
 export default HomePage;
-
-// FR025 - Paginate the event list
-// Use the API's pagination data to load previous and next pages. Keep the
-// controls, loading state and visible event list in sync with each request.
