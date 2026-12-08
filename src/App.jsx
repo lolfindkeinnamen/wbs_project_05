@@ -20,6 +20,8 @@ import SignInPage from "./pages/SignInPage";
 import SignUpPage from "./pages/SignUpPage";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import HomePage from "./pages/HomePage.jsx"
+import EventDetailsPage from "./pages/EventDetailsPage.jsx"
+import CreateEventPage from "./pages/CreateEventPage"
 
 function Placeholder({ title }) {
   return (
@@ -36,13 +38,13 @@ export default function App() {
       <Route element={<MainLayout />}>
         {/* Öffentlich */}
         <Route index element={<HomePage/>} />
-        <Route path="events/:id" element={<Placeholder title="Event-Details (EventDetailsPage)" />} />
+        <Route path="events/:id" element={<EventDetailsPage/>} />
         <Route path="signin" element={<SignInPage />} />
         <Route path="signup" element={<SignUpPage />} />
 
         {/* Geschützt (FR016) – nur für angemeldete Nutzer */}
-        <Route element={<ProtectedLayout />}>
-          <Route path="events/new" element={<Placeholder title="Event erstellen (CreateEventPage)" />} />
+        <Route element={<ProtectedLayout/>}>
+          <Route path="events/new" element={<CreateEventPage />} />
           <Route path="events/:id/edit" element={<Placeholder title="Event bearbeiten (EditEventPage)" />} />
         </Route>
 
