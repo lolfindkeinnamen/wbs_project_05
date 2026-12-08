@@ -8,16 +8,24 @@ import { FormCard, FormField } from "../components/ui/Form.jsx"
 // create the event through the API, and show success or failure.
 
 export default function CreateEventPage() {
-    const [formData, setFormData] = useState({title: "", description: "", date: "", location: "", latitude: "", longitude: ""})
-    
+    const [formData, setFormData] = useState({ title: "", description: "", date: "", location: "", latitude: "", longitude: "" })
+
     function handleChange(event) {
         const name = event.target.name
         const value = event.target.value
 
-        setFormData({...formData, [name]: value})
+        setFormData({ ...formData, [name]: value })
     }
-    
-    return(<FormCard title="Create Event"><form> <FormField label="title" htmlFor="title"><input id="title" name="title" value={formData.title} onChange={handleChange} className="input w-full" /></FormField></form></FormCard>)
+
+    return (<FormCard title="Create Event"><form>
+        <FormField label="title" htmlFor="title"><input id="title" name="title" value={formData.title} onChange={handleChange} className="input w-full" /></FormField>
+        <FormField label="description" htmlFor="description"><textarea id="description" name="description" value={formData.description} onChange={handleChange} className="textarea w-full"></textarea></FormField>
+        <FormField label="date" htmlFor="date"><input id="date" name="date" value={formData.date} onChange={handleChange} type="datetime-local" className="input w-full"></input></FormField>
+        <FormField label="location" htmlFor="location"><input id="location" name="location" value={formData.location} onChange={handleChange} className="input w-full"></input></FormField>
+        <FormField label="latitude" htmlFor="latitude"><input id="latitude" name="latitude" value={formData.latitude} onChange={handleChange} type="number" step="any" className="input w-full"></input></FormField>
+        <FormField label="longitude" htmlFor="longitude"><input id="longitude" name="longitude" value={formData.longitude} onChange={handleChange} type="number" step="any" className="input w-full"></input></FormField>
+        </form>
+        </FormCard>)
 }
 
 // FR026 - Prevent duplicate event creation
