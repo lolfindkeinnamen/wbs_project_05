@@ -30,6 +30,17 @@ export default function MainLayout() {
           <Link to="/" className="text-lg font-bold text-indigo-600">
             Event Scheduler
           </Link>
+          {user?.email && (
+  <span className="inline-flex items-center gap-2">
+    <span
+      aria-hidden="true"
+      className="grid h-8 w-8 place-items-center rounded-full bg-indigo-100 font-bold text-indigo-700"
+    >
+      {user.email[0].toUpperCase()}
+    </span>
+    <span>Angemeldet als {user.email}</span>
+  </span>
+)}
           <AuthNavButtons />
         </nav>
       </header>
