@@ -7,15 +7,18 @@
 
 
 import { useState, useEffect } from "react";
-import { useParams } from "react-router";
+import { useParams, useNavigate } from "react-router";
 import NotFoundPage from "./NotFoundPage.jsx"
-import { API_BASE_URL } from "../lib/auth.js";
+import { getAuthHeaders, API_BASE_URL } from "../lib/auth.js";
+
 const EventDetailsPage = () => {
 
     const { id } = useParams();
+    const navigate = useNavigate()
     const [eventDetails, setEventDetails] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [deleteError, setDeleteError] = useState(null);
 
     useEffect(() => {
 
@@ -38,6 +41,23 @@ const EventDetailsPage = () => {
 
     }, [id]);
 
+    async function handleDelete() {
+        const confirmed = window.confirm("Are you sure?")
+        if (!confirmed) {
+            return
+        }
+        try {
+            const response = await fetch(`${API_BASE_URL}/events/${id}`, {method: "DELETE", headers: {...getAuthHeaders()}})
+            if (!response.ok) {
+            setDeleteError(`Unable to delete event (status ${response.status})`)
+            return
+            }
+            navigate("/")
+            } catch {
+            setDeleteError("Server not reachable")
+            }
+        }
+
 
     if (loading === true && error === null) {
         return (<p>Lädt ...</p>);
@@ -59,6 +79,8 @@ else if (eventDetails === null && error === null)
             <p>
                 {eventDetails.location}
             </p>
+            {deleteError && <div className="alert alert-error">{deleteError}</div>}
+            <button onClick={handleDelete} onSubmit={handleDelete} className="btn btn-error">Delete</button>
         </>);
     }
     else if (error) {
