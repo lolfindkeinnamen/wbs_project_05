@@ -40,12 +40,3 @@ export default function MainLayout() {
     </div>
   );
 }
-import { Outlet } from "react-router";
-export default function MainLayout() {
-  return (
-    <div>
-      <header>Event Scheduler</header>
-            <Outlet />
-    </div>
-  );
-}
