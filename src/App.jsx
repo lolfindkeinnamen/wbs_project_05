@@ -20,6 +20,7 @@ import SignInPage from "./pages/SignInPage";
 import SignUpPage from "./pages/SignUpPage";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import HomePage from "./pages/HomePage.jsx"
+import EventDetailsPage from "./pages/EventDetailsPage.jsx"
 import CreateEventPage from "./pages/CreateEventPage"
 
 function Placeholder({ title }) {
@@ -37,7 +38,7 @@ export default function App() {
       <Route element={<MainLayout />}>
         {/* Öffentlich */}
         <Route index element={<HomePage/>} />
-        <Route path="events/:id" element={<Placeholder title="Event-Details (EventDetailsPage)" />} />
+        <Route path="events/:id" element={<EventDetailsPage/>} />
         <Route path="signin" element={<SignInPage />} />
         <Route path="signup" element={<SignUpPage />} />
 

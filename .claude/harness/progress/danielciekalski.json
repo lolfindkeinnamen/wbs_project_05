@@ -18,6 +18,15 @@
       "commits": [
         "df46e582906ac630aa57935e4c3927bdcc5301e8"
       ]
+    },
+    {
+      "task": "FR013",
+      "at": "2026-12-08T12:30:05.159Z",
+      "route": "written",
+      "branch": "FR013-event-details",
+      "commits": [
+        "de971b0164773b1b435a326c8c84fb17af5c8327"
+      ]
     }
   ]
 }
