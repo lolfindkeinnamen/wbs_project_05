@@ -24,7 +24,7 @@ export default function AuthNavButtons({ className = "" }) {
         <button
           type="button"
           onClick={handleSignOut}
-          className={`${baseLink} border border-slate-300 text-slate-700 hover:bg-slate-100`}
+          className={`${baseLink} border border-slate-400 text-slate-100 hover:bg-white/10`}
         >
           Abmelden
         </button>

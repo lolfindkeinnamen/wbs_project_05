@@ -18,32 +18,37 @@
 
 import { Link, Outlet } from "react-router";
 import AuthNavButtons from "../components/AuthNavButtons";
+import AppHeader from "../components/ui/AppHeader.jsx";
 import { useAuth } from "../lib/auth";
 
 export default function MainLayout() {
   const { user } = useAuth();
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="border-b border-slate-200 bg-white">
-        <nav className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <Link to="/" className="text-lg font-bold text-indigo-600">
-            Event Scheduler
-          </Link>
-          {user?.email && (
-  <span className="inline-flex items-center gap-2">
-    <span
-      aria-hidden="true"
-      className="grid h-8 w-8 place-items-center rounded-full bg-indigo-100 font-bold text-indigo-700"
-    >
-      {user.email[0].toUpperCase()}
-    </span>
-    <span>Angemeldet als {user.email}</span>
-  </span>
-)}
-          <AuthNavButtons />
-        </nav>
-      </header>
+    <div className="min-h-screen">
+     <AppHeader
+  nav={
+    <li>
+      <Link to="/">Startseite</Link>
+    </li>
+  }
+  actions={
+    <>
+      {user?.email && (
+        <span className="inline-flex items-center gap-2">
+          <span
+            aria-hidden="true"
+            className="grid h-8 w-8 place-items-center rounded-full bg-indigo-100 font-bold text-indigo-700"
+          >
+            {user.email[0].toUpperCase()}
+          </span>
+          <span className="sr-only lg:not-sr-only">Angemeldet als {user.email}</span>
+        </span>
+      )}
+      <AuthNavButtons />
+    </>
+  }
+/>
 
       <main>
         <Outlet context={{ user }} />
