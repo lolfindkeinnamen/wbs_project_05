@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FormCard, FormField } from "../components/ui/Form.jsx"
-import { getAuthHeaders } from "../lib/auth.js";
+import { getAuthHeaders, API_BASE_URL } from "../lib/auth.js";
 import { useNavigate } from "react-router";
 // This file is yours to type. The markers name requirements so the brief,
 // issues, agent and source file all use the same words.
@@ -27,7 +27,7 @@ export default function CreateEventPage() {
         event.preventDefault()
         setIsSubmitting(true)
         try { 
-                const response = await fetch("http://localhost:3001/api/events", {method: "POST", headers:{"Content-Type": "application/json", ...getAuthHeaders()}, body: JSON.stringify(formData)})
+                const response = await fetch(`${API_BASE_URL}/events`, {method: "POST", headers:{"Content-Type": "application/json", ...getAuthHeaders()}, body: JSON.stringify(formData)})
             if (!response.ok) {
                 setError(`Unable to create event (status ${response.status})`)
                 
