@@ -9,6 +9,32 @@
       "commits": [
         "5fb6b19a417fb15e2804842381ca28ad277a08cd",
         "de971b0164773b1b435a326c8c84fb17af5c8327"
+      "task": "FR017",
+      "at": "2026-12-08T11:38:46.303Z",
+      "route": "written",
+      "branch": "FR017-create-event",
+      "commits": [
+        "bfc0cc3a67789f0e22139e39583d2a79c811184d",
+        "3514fcb60547610d347f1239cd277a9d236c82de",
+        "c0ceafd1d8520ef3be2f9737158ca41021d5fe7c",
+        "d2c7457caf62feec1ce77e637a3dd5a1b80712e8",
+        "9467fbbc423970cc9c3afd541b099713c2d57926",
+        "829d0c7e8d3603caaf88e22efe1946da74c46b15"
+      ]
+    },
+    {
+      "task": "FR026",
+      "at": "2026-12-08T13:28:05.322Z",
+      "route": "written",
+      "branch": "FR026-prevent-duplicates",
+      "commits": [
+        "95751d57b21bf7f6e6fedc8db533b684c50af979",
+        "bfc0cc3a67789f0e22139e39583d2a79c811184d",
+        "3514fcb60547610d347f1239cd277a9d236c82de",
+        "c0ceafd1d8520ef3be2f9737158ca41021d5fe7c",
+        "d2c7457caf62feec1ce77e637a3dd5a1b80712e8",
+        "9467fbbc423970cc9c3afd541b099713c2d57926",
+        "829d0c7e8d3603caaf88e22efe1946da74c46b15"
       ]
     }
   ]

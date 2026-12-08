@@ -24,7 +24,7 @@ const EventDetailsPage = () => {
 
         const loadEventDetails = async () => {
             try {
-                const res = await fetch(`http://localhost:3001/api/events/${id}`);
+                const res = await fetch(`${API_BASE_URL}/events/${id}`);
                 if (!res.ok) throw new Error('Laden fehlgeschlagen');
                 const data = await res.json();
                 setEventDetails(data);
