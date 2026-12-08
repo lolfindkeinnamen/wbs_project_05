@@ -13,6 +13,7 @@ export default function CreateEventPage() {
     const [formData, setFormData] = useState({ title: "", description: "", date: "", location: "", latitude: "", longitude: "" })
     const [error, setError] = useState(null)
     const navigate = useNavigate()
+    const [isSubmitting, setIsSubmitting] = useState(false)
 
 
     function handleChange(event) {
@@ -24,6 +25,7 @@ export default function CreateEventPage() {
 
     async function handleSubmit(event) {
         event.preventDefault()
+        setIsSubmitting(true)
         try { 
                 const response = await fetch(`${API_BASE_URL}/events`, {method: "POST", headers:{"Content-Type": "application/json", ...getAuthHeaders()}, body: JSON.stringify(formData)})
             if (!response.ok) {
@@ -35,7 +37,9 @@ export default function CreateEventPage() {
             navigate(`/events/${createdEvent.id}`)
         } catch {
             setError("Server not reachable")
-
+            
+        } finally {
+            setIsSubmitting(false)
         }
         
     }
@@ -48,7 +52,7 @@ export default function CreateEventPage() {
         <FormField label="Latitude" htmlFor="latitude"><input id="latitude" name="latitude" value={formData.latitude} onChange={handleChange} type="number" step="any" className="input w-full"></input></FormField>
         <FormField label="Longitude" htmlFor="longitude"><input id="longitude" name="longitude" value={formData.longitude} onChange={handleChange} type="number" step="any" className="input w-full"></input></FormField>
         {error && <div className="alert alert-error">{error}</div>}
-        <button type="submit" className="btn btn-primary w-full"> Submit</button>
+        <button type="submit" className="btn btn-primary w-full" disabled={isSubmitting}>{isSubmitting ? "Creating..." : "Submit"}</button>
         </form>
         </FormCard>)
 }
