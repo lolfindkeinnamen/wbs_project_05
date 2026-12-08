@@ -1,0 +1,14 @@
+{
+  "student": "lennart-dmoch",
+  "unlocks": [
+    {
+      "task": "FR007",
+      "at": "2026-12-08T09:30:42.051Z",
+      "route": "written",
+      "branch": "refactoring",
+      "commits": [
+        "a37696a03f3c6a124946d094bc4e534dfd2e3441"
+      ]
+    }
+  ]
+}

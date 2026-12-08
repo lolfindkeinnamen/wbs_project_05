@@ -18,6 +18,8 @@ import MainLayout from "./layouts/MainLayout";
 import ProtectedLayout from "./layouts/ProtectedLayout";
 import SignInPage from "./pages/SignInPage";
 import SignUpPage from "./pages/SignUpPage";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
+import HomePage from "./pages/HomePage.jsx"
 
 function Placeholder({ title }) {
   return (
@@ -33,7 +35,7 @@ export default function App() {
     <Routes>
       <Route element={<MainLayout />}>
         {/* Öffentlich */}
-        <Route index element={<Placeholder title="Startseite (HomePage)" />} />
+        <Route index element={<HomePage/>} />
         <Route path="events/:id" element={<Placeholder title="Event-Details (EventDetailsPage)" />} />
         <Route path="signin" element={<SignInPage />} />
         <Route path="signup" element={<SignUpPage />} />
@@ -45,24 +47,8 @@ export default function App() {
         </Route>
 
         {/* FR028 */}
-        <Route path="*" element={<Placeholder title="404 – Seite nicht gefunden (NotFoundPage)" />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
-import { BrowserRouter, Routes, Route } from "react-router";
-import MainLayout from "./layouts/MainLayout.jsx";
-import NotFoundPage from "./pages/NotFoundPage.jsx";
-import HomePage from "./pages/HomePage.jsx"
-
-export default function App() {
-      return (
-    <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<MainLayout />}>
-  <Route index element={<HomePage />}  />
-  <Route path="events/:id" element={<h1>Event-Details</h1>} />
-</Route>
-<Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </BrowserRouter>
-  );
+  )
 }
