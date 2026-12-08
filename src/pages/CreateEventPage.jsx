@@ -24,14 +24,20 @@ export default function CreateEventPage() {
 
     async function handleSubmit(event) {
         event.preventDefault()
-        const response = await fetch("http://localhost:3001/api/events", {method: "POST", headers:{"Content-Type": "application/json", ...getAuthHeaders()}, body: JSON.stringify(formData)})
-        if (!response.ok) {
-            setError(`Unable to create event (status ${response.status})`)
-            
-            return
+        try { 
+                const response = await fetch("http://localhost:3001/api/events", {method: "POST", headers:{"Content-Type": "application/json", ...getAuthHeaders()}, body: JSON.stringify(formData)})
+            if (!response.ok) {
+                setError(`Unable to create event (status ${response.status})`)
+                
+                return
+            }
+            const createdEvent = await response.json()
+            navigate(`/events/${createdEvent.id}`)
+        } catch {
+            setError("Server not reachable")
+
         }
-        const createdEvent = await response.json()
-        navigate(`/events/${createdEvent.id}`)
+        
     }
 
     return (<FormCard title="Create Event"><form onSubmit={handleSubmit}>
