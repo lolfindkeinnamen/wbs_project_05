@@ -11,6 +11,7 @@ import { useNavigate } from "react-router";
 
 export default function CreateEventPage() {
     const [formData, setFormData] = useState({ title: "", description: "", date: "", location: "", latitude: "", longitude: "" })
+    const [error, setError] = useState(null)
     const navigate = useNavigate()
 
 
@@ -24,6 +25,11 @@ export default function CreateEventPage() {
     async function handleSubmit(event) {
         event.preventDefault()
         const response = await fetch("http://localhost:3001/api/events", {method: "POST", headers:{"Content-Type": "application/json", ...getAuthHeaders()}, body: JSON.stringify(formData)})
+        if (!response.ok) {
+            setError(`Unable to create event (status ${response.status})`)
+            
+            return
+        }
         const createdEvent = await response.json()
         navigate(`/events/${createdEvent.id}`)
     }
@@ -35,6 +41,7 @@ export default function CreateEventPage() {
         <FormField label="Location" htmlFor="location"><input id="location" name="location" value={formData.location} onChange={handleChange} className="input w-full"></input></FormField>
         <FormField label="Latitude" htmlFor="latitude"><input id="latitude" name="latitude" value={formData.latitude} onChange={handleChange} type="number" step="any" className="input w-full"></input></FormField>
         <FormField label="Longitude" htmlFor="longitude"><input id="longitude" name="longitude" value={formData.longitude} onChange={handleChange} type="number" step="any" className="input w-full"></input></FormField>
+        {error && <div className="alert alert-error">{error}</div>}
         <button type="submit" className="btn btn-primary w-full"> Submit</button>
         </form>
         </FormCard>)
