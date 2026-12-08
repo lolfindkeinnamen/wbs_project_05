@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { FormCard, FormField } from "../components/ui/Form.jsx"
+import { getAuthHeaders } from "../lib/auth.js";
+import { useNavigate } from "react-router";
 // This file is yours to type. The markers name requirements so the brief,
 // issues, agent and source file all use the same words.
 
@@ -9,6 +11,8 @@ import { FormCard, FormField } from "../components/ui/Form.jsx"
 
 export default function CreateEventPage() {
     const [formData, setFormData] = useState({ title: "", description: "", date: "", location: "", latitude: "", longitude: "" })
+    const navigate = useNavigate()
+
 
     function handleChange(event) {
         const name = event.target.name
@@ -17,18 +21,20 @@ export default function CreateEventPage() {
         setFormData({ ...formData, [name]: value })
     }
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault()
-        console.log(formData)
+        const response = await fetch("http://localhost:3001/api/events", {method: "POST", headers:{"Content-Type": "application/json", ...getAuthHeaders()}, body: JSON.stringify(formData)})
+        const createdEvent = await response.json()
+        navigate(`/events/${createdEvent.id}`)
     }
 
     return (<FormCard title="Create Event"><form onSubmit={handleSubmit}>
-        <FormField label="title" htmlFor="title"><input id="title" name="title" value={formData.title} onChange={handleChange} className="input w-full" /></FormField>
-        <FormField label="description" htmlFor="description"><textarea id="description" name="description" value={formData.description} onChange={handleChange} className="textarea w-full"></textarea></FormField>
-        <FormField label="date" htmlFor="date"><input id="date" name="date" value={formData.date} onChange={handleChange} type="datetime-local" className="input w-full"></input></FormField>
-        <FormField label="location" htmlFor="location"><input id="location" name="location" value={formData.location} onChange={handleChange} className="input w-full"></input></FormField>
-        <FormField label="latitude" htmlFor="latitude"><input id="latitude" name="latitude" value={formData.latitude} onChange={handleChange} type="number" step="any" className="input w-full"></input></FormField>
-        <FormField label="longitude" htmlFor="longitude"><input id="longitude" name="longitude" value={formData.longitude} onChange={handleChange} type="number" step="any" className="input w-full"></input></FormField>
+        <FormField label="Title" htmlFor="title"><input id="title" name="title" value={formData.title} onChange={handleChange} className="input w-full" /></FormField>
+        <FormField label="Description" htmlFor="description"><textarea id="description" name="description" value={formData.description} onChange={handleChange} className="textarea w-full"></textarea></FormField>
+        <FormField label="Date" htmlFor="date"><input id="date" name="date" value={formData.date} onChange={handleChange} type="datetime-local" className="input w-full"></input></FormField>
+        <FormField label="Location" htmlFor="location"><input id="location" name="location" value={formData.location} onChange={handleChange} className="input w-full"></input></FormField>
+        <FormField label="Latitude" htmlFor="latitude"><input id="latitude" name="latitude" value={formData.latitude} onChange={handleChange} type="number" step="any" className="input w-full"></input></FormField>
+        <FormField label="Longitude" htmlFor="longitude"><input id="longitude" name="longitude" value={formData.longitude} onChange={handleChange} type="number" step="any" className="input w-full"></input></FormField>
         <button type="submit" className="btn btn-primary w-full"> Submit</button>
         </form>
         </FormCard>)
