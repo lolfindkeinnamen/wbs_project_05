@@ -6,7 +6,7 @@
 // handle failures, and display chronological event cards.
 
 import { useState, useEffect } from "react";
-import EventCardShell from "../components/ui/EventCardShell.jsx"
+import EventCard from "../components/EventCard.jsx"
 
 const HomePage = () => {
 
@@ -39,7 +39,7 @@ const HomePage = () => {
     }
     else if (loading === false && error === null) {
         return (<><h1>Events</h1> <div className='grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>{sortedEvents.map((event) => (
-            <EventCardShell key={event.id} title={event.title} description={event.description} date={event.date} location={event.location} />
+            <EventCard key={event.id} event={event} />
         ))
         }</div> </>);
     }

@@ -9,6 +9,15 @@
       "commits": [
         "2f4ea3a1705ec34c4fb7a1872511566d676bcbc9"
       ]
+    },
+    {
+      "task": "FR012",
+      "at": "2026-12-07T17:12:15.729Z",
+      "route": "written",
+      "branch": "FR012-event-card",
+      "commits": [
+        "df46e582906ac630aa57935e4c3927bdcc5301e8"
+      ]
     }
   ]
 }
