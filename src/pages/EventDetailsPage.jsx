@@ -5,6 +5,70 @@
 // Read the event ID from the route, fetch that event when the ID changes, keep
 // it in React state, and give the user useful loading and failure feedback.
 
+
+import { useState, useEffect } from "react";
+import { useParams } from "react-router";
+import NotFoundPage from "./NotFoundPage.jsx"
+
+const EventDetailsPage = () => {
+
+    const { id } = useParams();
+    const [eventDetails, setEventDetails] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+
+        const loadEventDetails = async () => {
+            try {
+                const res = await fetch(`http://localhost:3001/api/events/${id}`);
+                if (!res.ok) throw new Error('Laden fehlgeschlagen');
+                const data = await res.json();
+                setEventDetails(data);
+            } catch (err) {
+                setError(err.message);
+            } finally {
+                setLoading(false);                 // fertig, egal ob gut oder schlecht
+            }
+        };
+        setEventDetails (null)
+        setLoading (true)
+        setError (null)
+        loadEventDetails();                        // direkt aufrufen
+
+    }, [id]);
+
+
+    if (loading === true && error === null) {
+        return (<p>Lädt ...</p>);
+    }
+else if (eventDetails === null && error === null)
+    return (<NotFoundPage />);
+
+    else if (loading === false && error === null) {
+        return (<><h1>Event Details</h1>
+            <p>
+                {eventDetails.title}
+            </p>
+            <p>
+                {eventDetails.description}
+            </p>
+            <p>
+                {eventDetails.date}
+            </p>
+            <p>
+                {eventDetails.location}
+            </p>
+        </>);
+    }
+    else if (error) {
+        return (<p>Fetch der Daten nicht möglich</p>);
+    }
+
+};
+
+export default EventDetailsPage;
+
 // FR023 - Keep event details current
 // Cancel or ignore an older in-flight request when the route changes so its
 // response cannot replace the event selected by the current URL.
