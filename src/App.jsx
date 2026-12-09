@@ -22,6 +22,7 @@ import NotFoundPage from "./pages/NotFoundPage.jsx";
 import HomePage from "./pages/HomePage.jsx"
 import EventDetailsPage from "./pages/EventDetailsPage.jsx"
 import CreateEventPage from "./pages/CreateEventPage"
+import EditEventPage from "./pages/EditEventPage.jsx"
 
 function Placeholder({ title }) {
   return (
@@ -45,7 +46,7 @@ export default function App() {
         {/* Geschützt (FR016) – nur für angemeldete Nutzer */}
         <Route element={<ProtectedLayout/>}>
           <Route path="events/new" element={<CreateEventPage />} />
-          <Route path="events/:id/edit" element={<Placeholder title="Event bearbeiten (EditEventPage)" />} />
+          <Route path="events/:id/edit" element={<EditEventPage />} />
         </Route>
 
         {/* FR028 */}

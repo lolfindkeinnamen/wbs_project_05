@@ -1,6 +1,55 @@
+import { useState } from "react";
+import { FormCard, FormField } from "../components/ui/Form.jsx"
+import { getAuthHeaders, API_BASE_URL } from "../lib/auth.js";
+import { useNavigate } from "react-router";
 // This file is yours to type. The marker names the requirement so the brief,
 // issue, agent and source file all use the same words.
 
 // FR022 - Edit an event
 // Load the route's event into a prefilled form, keep edits in React state, send
 // an authenticated update, handle failures, and show the saved event.
+
+export default function EditEventPage() {
+    const [formData, setFormData] = useState({ title: "", description: "", date: "", location: "", latitude: "", longitude: "" })
+    const [error, setError] = useState(null)
+    const navigate = useNavigate()
+    const [isSubmitting, setIsSubmitting] = useState(false)
+
+
+    function handleChange(event) {
+        const name = event.target.name
+        const value = event.target.value
+
+        setFormData({ ...formData, [name]: value })
+    }
+
+    async function handleSubmit(event) {
+        event.preventDefault()
+        setIsSubmitting(true)
+        try {
+            const response = await fetch(`${API_BASE_URL}/events`, {method: "POST", headers:{"Content-Type": "application/json", ...getAuthHeaders()}, body: JSON.stringify(formData)})
+            if (!response.ok) {
+                setError(`Unable to save event (status ${response.status})`)
+                return
+            }
+            const savedEvent = await response.json()
+            navigate(`/events/${savedEvent.id}`)
+        } catch {
+            setError("Server not reachable")
+        } finally {
+            setIsSubmitting(false)
+        }
+    }
+
+    return (<FormCard title="Edit Event"><form onSubmit={handleSubmit}>
+        <FormField label="Title" htmlFor="title"><input id="title" name="title" value={formData.title} onChange={handleChange} className="input w-full" /></FormField>
+        <FormField label="Description" htmlFor="description"><textarea id="description" name="description" value={formData.description} onChange={handleChange} className="textarea w-full"></textarea></FormField>
+        <FormField label="Date" htmlFor="date"><input id="date" name="date" value={formData.date} onChange={handleChange} type="datetime-local" className="input w-full"></input></FormField>
+        <FormField label="Location" htmlFor="location"><input id="location" name="location" value={formData.location} onChange={handleChange} className="input w-full"></input></FormField>
+        <FormField label="Latitude" htmlFor="latitude"><input id="latitude" name="latitude" value={formData.latitude} onChange={handleChange} type="number" step="any" className="input w-full"></input></FormField>
+        <FormField label="Longitude" htmlFor="longitude"><input id="longitude" name="longitude" value={formData.longitude} onChange={handleChange} type="number" step="any" className="input w-full"></input></FormField>
+        {error && <div className="alert alert-error">{error}</div>}
+        <button type="submit" className="btn btn-primary w-full" disabled={isSubmitting}>{isSubmitting ? "Saving..." : "Save"}</button>
+        </form>
+        </FormCard>)
+}
