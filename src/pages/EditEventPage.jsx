@@ -25,7 +25,10 @@ export default function EditEventPage() {
                 return
             }
             const data = await response.json()
-            setFormData({ title: data.title, description: data.description, date: data.date.slice(0, 16), location: data.location, latitude: data.latitude, longitude: data.longitude })
+            // The API stores UTC ("...Z"); datetime-local needs local time without a zone.
+            const eventDate = new Date(data.date)
+            const localDate = new Date(eventDate.getTime() - eventDate.getTimezoneOffset() * 60000).toISOString().slice(0, 16)
+            setFormData({ title: data.title, description: data.description, date: localDate, location: data.location, latitude: data.latitude, longitude: data.longitude })
 
             } catch {
                 setError("Server not reachable")
@@ -45,7 +48,7 @@ export default function EditEventPage() {
         event.preventDefault()
         setIsSubmitting(true)
         try {
-            const response = await fetch(`${API_BASE_URL}/events/${id}`, {method: "PUT", headers:{"Content-Type": "application/json", ...getAuthHeaders()}, body: JSON.stringify(formData)})
+            const response = await fetch(`${API_BASE_URL}/events/${id}`, {method: "PUT", headers:{"Content-Type": "application/json", ...getAuthHeaders()}, body: JSON.stringify({ ...formData, date: formData.date ? new Date(formData.date).toISOString() : formData.date })})
             if (!response.ok) {
                 setError(`Unable to save event (status ${response.status})`)
                 return

@@ -27,7 +27,7 @@ export default function CreateEventPage() {
         event.preventDefault()
         setIsSubmitting(true)
         try { 
-                const response = await fetch(`${API_BASE_URL}/events`, {method: "POST", headers:{"Content-Type": "application/json", ...getAuthHeaders()}, body: JSON.stringify(formData)})
+                const response = await fetch(`${API_BASE_URL}/events`, {method: "POST", headers:{"Content-Type": "application/json", ...getAuthHeaders()}, body: JSON.stringify({ ...formData, date: formData.date ? new Date(formData.date).toISOString() : formData.date })})
             if (!response.ok) {
                 setError(`Unable to create event (status ${response.status})`)
                 
