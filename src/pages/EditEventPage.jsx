@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FormCard, FormField } from "../components/ui/Form.jsx"
 import { getAuthHeaders, API_BASE_URL } from "../lib/auth.js";
-import { useNavigate } from "react-router";
+import { useNavigate, useParams } from "react-router";
 // This file is yours to type. The marker names the requirement so the brief,
 // issue, agent and source file all use the same words.
 
@@ -13,8 +13,26 @@ export default function EditEventPage() {
     const [formData, setFormData] = useState({ title: "", description: "", date: "", location: "", latitude: "", longitude: "" })
     const [error, setError] = useState(null)
     const navigate = useNavigate()
+    const { id } = useParams()
     const [isSubmitting, setIsSubmitting] = useState(false)
+    
+    useEffect(() => {
+        const loadEvent = async () => {
+            try {
+                const response = await fetch(`${API_BASE_URL}/events/${id}`)
+                if (!response.ok) {
+                setError(`Unable to load event (status ${response.status})`)
+                return
+            }
+            const data = await response.json()
+            setFormData({ title: data.title, description: data.description, date: data.date.slice(0, 16), location: data.location, latitude: data.latitude, longitude: data.longitude })
 
+            } catch {
+                setError("Server not reachable")
+            }
+          };
+        loadEvent();
+    }, [id]);
 
     function handleChange(event) {
         const name = event.target.name
@@ -27,7 +45,7 @@ export default function EditEventPage() {
         event.preventDefault()
         setIsSubmitting(true)
         try {
-            const response = await fetch(`${API_BASE_URL}/events`, {method: "POST", headers:{"Content-Type": "application/json", ...getAuthHeaders()}, body: JSON.stringify(formData)})
+            const response = await fetch(`${API_BASE_URL}/events/${id}`, {method: "PUT", headers:{"Content-Type": "application/json", ...getAuthHeaders()}, body: JSON.stringify(formData)})
             if (!response.ok) {
                 setError(`Unable to save event (status ${response.status})`)
                 return

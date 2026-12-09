@@ -157,6 +157,9 @@ else if (eventDetails === null && error === null)
                     </div>
                 </article>
             </div>
+            <Link to={`/events/${id}/edit`} className="btn btn-outline btn-primary">
+            Edit
+        </Link>
             {deleteError && <div className="alert alert-error">{deleteError}</div>}
             <button onClick={handleDelete} onSubmit={handleDelete} className="btn btn-error">Delete</button>
         </>);
