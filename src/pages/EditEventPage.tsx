@@ -1,3 +1,4 @@
+import type { EventT } from "../types/event";
 import { useState, useEffect, type ChangeEvent, type FormEvent } from "react";
 import { FormCard, FormField } from "../components/ui/Form.jsx"
 import { getAuthHeaders, API_BASE_URL } from "../lib/auth.js";
@@ -24,7 +25,7 @@ export default function EditEventPage() {
                 setError(`Unable to load event (status ${response.status})`)
                 return
             }
-            const data = await response.json()
+            const savedEvent: EventT = await response.json()
             // The API stores UTC ("...Z"); datetime-local needs local time without a zone.
             const eventDate = new Date(data.date)
             const localDate = new Date(eventDate.getTime() - eventDate.getTimezoneOffset() * 60000).toISOString().slice(0, 16)
@@ -41,7 +42,14 @@ export default function EditEventPage() {
         const name = event.target.name
         const value = event.target.value
 
-        setFormData({ ...formData, [name]: value })
+        setFormData({
+  title: data.title,
+  description: data.description ?? "",
+  date: localDate,
+  location: data.location,
+  latitude: data.latitude?.toString() ?? "",
+  longitude: data.longitude?.toString() ?? "",
+})
     }
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
