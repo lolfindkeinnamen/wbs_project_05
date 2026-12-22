@@ -14,24 +14,15 @@
 // sobald diese einen Default-Export haben (z. B. element={<HomePage />}).
 
 import { Route, Routes } from "react-router";
-import MainLayout from "./layouts/MainLayout";
-import ProtectedLayout from "./layouts/ProtectedLayout";
-import SignInPage from "./pages/SignInPage";
-import SignUpPage from "./pages/SignUpPage";
-import NotFoundPage from "./pages/NotFoundPage";
+import MainLayout from "./layouts/MainLayout.js";
+import ProtectedLayout from "./layouts/ProtectedLayout.jsx";
+import SignInPage from "./pages/SignInPage.jsx";
+import SignUpPage from "./pages/SignUpPage.jsx";
+import NotFoundPage from "./pages/NotFoundPage.js";
 import HomePage from "./pages/HomePage.jsx"
 import EventDetailsPage from "./pages/EventDetailsPage.jsx"
-import CreateEventPage from "./pages/CreateEventPage"
+import CreateEventPage from "./pages/CreateEventPage.jsx"
 import EditEventPage from "./pages/EditEventPage.jsx"
-
-function Placeholder({ title }) {
-  return (
-    <section className="mx-auto max-w-5xl px-4 py-10">
-      <h1 className="text-2xl font-bold">{title}</h1>
-      <p className="mt-2 text-slate-600">Platzhalter </p>
-    </section>
-  );
-}
 
 export default function App() {
   return (
