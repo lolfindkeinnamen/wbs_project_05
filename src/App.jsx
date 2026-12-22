@@ -18,7 +18,7 @@ import MainLayout from "./layouts/MainLayout";
 import ProtectedLayout from "./layouts/ProtectedLayout";
 import SignInPage from "./pages/SignInPage";
 import SignUpPage from "./pages/SignUpPage";
-import NotFoundPage from "./pages/NotFoundPage.jsx";
+import NotFoundPage from "./pages/NotFoundPage";
 import HomePage from "./pages/HomePage.jsx"
 import EventDetailsPage from "./pages/EventDetailsPage.jsx"
 import CreateEventPage from "./pages/CreateEventPage"
