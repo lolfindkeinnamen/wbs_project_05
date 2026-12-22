@@ -9,7 +9,11 @@ import { signOut, useAuth } from "../lib/auth";
 
 const baseLink = "rounded-lg px-3 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-indigo-300";
 
-export default function AuthNavButtons({ className = "" }) {
+type AuthNavButtonsProps = {
+  className?: string;
+};
+
+export default function AuthNavButtons({ className = "" }: AuthNavButtonsProps) {
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
 

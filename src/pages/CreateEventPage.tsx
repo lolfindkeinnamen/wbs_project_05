@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import { FormCard, FormField } from "../components/ui/Form.jsx"
 import { getAuthHeaders, API_BASE_URL } from "../lib/auth.js";
 import { useNavigate } from "react-router";
@@ -11,37 +11,37 @@ import { useNavigate } from "react-router";
 
 export default function CreateEventPage() {
     const [formData, setFormData] = useState({ title: "", description: "", date: "", location: "", latitude: "", longitude: "" })
-    const [error, setError] = useState(null)
+    const [error, setError] = useState<string | null>(null)
     const navigate = useNavigate()
     const [isSubmitting, setIsSubmitting] = useState(false)
 
 
-    function handleChange(event) {
+    function handleChange(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
         const name = event.target.name
         const value = event.target.value
 
         setFormData({ ...formData, [name]: value })
     }
 
-    async function handleSubmit(event) {
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
         setIsSubmitting(true)
-        try { 
+        try {
                 const response = await fetch(`${API_BASE_URL}/events`, {method: "POST", headers:{"Content-Type": "application/json", ...getAuthHeaders()}, body: JSON.stringify({ ...formData, date: formData.date ? new Date(formData.date).toISOString() : formData.date })})
             if (!response.ok) {
                 setError(`Unable to create event (status ${response.status})`)
-                
+
                 return
             }
             const createdEvent = await response.json()
             navigate(`/events/${createdEvent.id}`)
         } catch {
             setError("Server not reachable")
-            
+
         } finally {
             setIsSubmitting(false)
         }
-        
+
     }
 
     return (<FormCard title="Create Event"><form onSubmit={handleSubmit}>
