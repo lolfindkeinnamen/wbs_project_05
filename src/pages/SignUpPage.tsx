@@ -2,7 +2,7 @@
 // Collect registration details with React state or a form action, send them to
 // the API, show success or failure, and navigate to Sign-In after success.
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router";
 import Alert from "../components/Alert";
 import FormField from "../components/FormField";
@@ -18,7 +18,7 @@ export default function SignUpPage() {
   const [form, setForm] = useState({ email: "", password: "", confirmPassword: "" });
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [registeredEmail, setRegisteredEmail] = useState(null);
+  const [registeredEmail, setRegisteredEmail] = useState<string | null>(null);
 
   // Nach erfolgreicher Registrierung kurz die Erfolgsmeldung zeigen und dann
   // zur Anmeldung wechseln. Die E-Mail wird dort vorausgefüllt.
@@ -34,12 +34,12 @@ export default function SignUpPage() {
     return <Navigate to="/" replace />;
   }
 
-  function handleChange(event) {
+  function handleChange(event: ChangeEvent<HTMLInputElement>) {
     const { name, value } = event.target;
     setForm((current) => ({ ...current, [name]: value }));
   }
 
-  async function handleSubmit(event) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
 
@@ -58,7 +58,7 @@ export default function SignUpPage() {
       await signUp({ email, password: form.password });
       setRegisteredEmail(email);
     } catch (err) {
-      setError(err.message);
+      setError((err as Error).message);
       setIsSubmitting(false);
     }
   }

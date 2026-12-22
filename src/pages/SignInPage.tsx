@@ -2,7 +2,7 @@
 // Collect credentials with React state or a form action, handle the login
 // response, store its token, show failures, and navigate home after success.
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import Alert from "../components/Alert";
 import FormField from "../components/FormField";
@@ -21,11 +21,11 @@ export default function SignInPage() {
   const redirectTo = from ? `${from.pathname}${from.search ?? ""}${from.hash ?? ""}` : "/";
   const justRegistered = Boolean(location.state?.registered);
 
-  const [email, setEmail] = useState(location.state?.email ?? "");
+  const [email, setEmail] = useState<string>(location.state?.email ?? "");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [signedInUser, setSignedInUser] = useState(null);
+  const [signedInUser, setSignedInUser] = useState<{ email: string } | null>(null);
 
   // Nach erfolgreichem Login kurz die Erfolgsmeldung zeigen, dann weiterleiten.
   useEffect(() => {
@@ -40,7 +40,7 @@ export default function SignInPage() {
     return <Navigate to={redirectTo} replace />;
   }
 
-  async function handleSubmit(event) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
     setIsSubmitting(true);
@@ -48,7 +48,7 @@ export default function SignInPage() {
       const user = await signIn({ email: email.trim(), password });
       setSignedInUser(user ?? { email: email.trim() });
     } catch (err) {
-      setError(err.message);
+      setError((err as Error).message);
       setIsSubmitting(false);
     }
   }

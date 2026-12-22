@@ -2,7 +2,15 @@
 // Wird von Sign-In und Sign-Up genutzt, kann aber auch für die Event-Formulare
 // verwendet werden.
 
-export default function FormField({ id, label, hint, ...inputProps }) {
+import type { ComponentPropsWithoutRef, ReactNode } from "react";
+
+type FormFieldProps = ComponentPropsWithoutRef<"input"> & {
+  id: string;
+  label: ReactNode;
+  hint?: ReactNode;
+};
+
+export default function FormField({ id, label, hint, ...inputProps }: FormFieldProps) {
   return (
     <div className="space-y-1">
       <label htmlFor={id} className="block text-sm font-medium text-slate-700">
