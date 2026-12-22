@@ -1,8 +1,8 @@
-import type { EventT } from "../types/event";
 import { useState, useEffect, type ChangeEvent, type FormEvent } from "react";
-import { FormCard, FormField } from "../components/ui/Form.jsx"
+import { FormCard, FormField } from "../components/ui/Form";
 import { getAuthHeaders, API_BASE_URL } from "../lib/auth.js";
 import { useNavigate, useParams } from "react-router";
+import type { EventT } from "../types/event";
 // This file is yours to type. The marker names the requirement so the brief,
 // issue, agent and source file all use the same words.
 
@@ -25,12 +25,18 @@ export default function EditEventPage() {
                 setError(`Unable to load event (status ${response.status})`)
                 return
             }
-            const savedEvent: EventT = await response.json()
+           const data: EventT = await response.json()
             // The API stores UTC ("...Z"); datetime-local needs local time without a zone.
             const eventDate = new Date(data.date)
             const localDate = new Date(eventDate.getTime() - eventDate.getTimezoneOffset() * 60000).toISOString().slice(0, 16)
-            setFormData({ title: data.title, description: data.description, date: localDate, location: data.location, latitude: data.latitude, longitude: data.longitude })
-
+            setFormData({
+  title: data.title,
+  description: data.description ?? "",
+  date: localDate,
+  location: data.location,
+  latitude: data.latitude?.toString() ?? "",
+  longitude: data.longitude?.toString() ?? "",
+})
             } catch {
                 setError("Server not reachable")
             }
@@ -39,19 +45,11 @@ export default function EditEventPage() {
     }, [id]);
 
     function handleChange(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
-        const name = event.target.name
-        const value = event.target.value
+  const name = event.target.name
+  const value = event.target.value
 
-        setFormData({
-  title: data.title,
-  description: data.description ?? "",
-  date: localDate,
-  location: data.location,
-  latitude: data.latitude?.toString() ?? "",
-  longitude: data.longitude?.toString() ?? "",
-})
-    }
-
+  setFormData({ ...formData, [name]: value })
+}
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
         setIsSubmitting(true)
