@@ -11,7 +11,13 @@
 //   spinner    <span className="loading loading-spinner" />
 //   messages   "alert alert-error" / "alert alert-success"
 
-export function FormCard({ title, children }) {
+export type FormCardT = {
+  title?: string,
+  children: React.ReactNode,
+
+};
+
+export function FormCard({ title, children }: FormCardT) {
   return (
     <section className="mx-auto w-full max-w-lg px-4 py-10">
       <div className="card glass">
@@ -24,7 +30,16 @@ export function FormCard({ title, children }) {
   );
 }
 
-export function FormField({ label, htmlFor, hint, error, children }) {
+export type FormFieldT = {
+  children: React.ReactNode,
+  label: string,
+  htmlFor: string,
+  hint?: string,
+  error?: string,
+
+};
+
+export function FormField({ label, htmlFor, hint, error, children }: FormFieldT) {
   return (
     <div className="flex flex-col gap-1.5">
       {label && (
