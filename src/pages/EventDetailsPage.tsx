@@ -10,6 +10,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router";
 import NotFoundPage from "./NotFoundPage.jsx"
 import { getAuthHeaders, API_BASE_URL } from "../lib/auth.js";
+import type { EventT } from '../types/event.ts'
 
 // Darstellung wie in EventCardShell (de-DE), nur ausführlicher mit Jahr und Wochentag
 const dayFormat = new Intl.DateTimeFormat("de-DE", { day: "2-digit" });
@@ -17,8 +18,12 @@ const monthFormat = new Intl.DateTimeFormat("de-DE", { month: "short" });
 const longDateFormat = new Intl.DateTimeFormat("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 const timeFormat = new Intl.DateTimeFormat("de-DE", { hour: "2-digit", minute: "2-digit" });
 
+type DateBadgeT2 = {
+    date: Date
+};
+
 // Gleicher Datums-Badge wie in EventCardShell
-function DateBadge({ date }) {
+function DateBadge({ date }: DateBadgeT2) {
     return (
         <div className="neon-border rounded-box flex w-16 shrink-0 flex-col items-center py-2 text-center">
             <span className="font-display neon-text text-2xl leading-none font-bold">{dayFormat.format(date)}</span>
@@ -59,10 +64,10 @@ const EventDetailsPage = () => {
 
     const { id } = useParams();
     const navigate = useNavigate()
-    const [eventDetails, setEventDetails] = useState(null);
+    const [eventDetails, setEventDetails] = useState<EventT | null>(null);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-    const [deleteError, setDeleteError] = useState(null);
+    const [error, setError] = useState<string | null>(null);
+    const [deleteError, setDeleteError] = useState<string | null>(null);
 
     useEffect(() => {
 
@@ -70,10 +75,11 @@ const EventDetailsPage = () => {
             try {
                 const res = await fetch(`${API_BASE_URL}/events/${id}`);
                 if (!res.ok) throw new Error('Laden fehlgeschlagen');
-                const data = await res.json();
+                const data: EventT = await res.json();
                 setEventDetails(data);
-            } catch (err) {
-                setError(err.message);
+            }catch (err) {
+                if (err instanceof Error)
+                {setError(err.message)};
             } finally {
                 setLoading(false);                 // fertig, egal ob gut oder schlecht
             }
@@ -114,7 +120,7 @@ const EventDetailsPage = () => {
 else if (eventDetails === null && error === null)
     return (<NotFoundPage />);
 
-    else if (loading === false && error === null) {
+    else if (loading === false && error === null && eventDetails !== null) {
         // nur für die Anzeige: ungültiges Datum wird einfach weggelassen
         const parsed = new Date(eventDetails.date);
         const hasDate = !Number.isNaN(parsed.getTime());
