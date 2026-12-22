@@ -11,7 +11,11 @@ const dayFormat = new Intl.DateTimeFormat("de-DE", { day: "2-digit" });
 const monthFormat = new Intl.DateTimeFormat("de-DE", { month: "short" });
 const timeFormat = new Intl.DateTimeFormat("de-DE", { hour: "2-digit", minute: "2-digit" });
 
-function DateBadge({ date }) {
+type DateBadgeT = {
+    date: Date
+};
+
+function DateBadge({ date }:DateBadgeT) {
   return (
     <div className="neon-border rounded-box flex w-16 shrink-0 flex-col items-center py-2 text-center">
       <span className="font-display neon-text text-2xl leading-none font-bold">{dayFormat.format(date)}</span>
@@ -22,7 +26,14 @@ function DateBadge({ date }) {
   );
 }
 
-export default function EventCardShell({ title, description, date, location }) {
+type EventCardShellT = {
+    title: string,
+    description: string | null,
+    date: string,
+    location: string,
+};
+
+export default function EventCardShell({ title, description, date, location }: EventCardShellT) {
   const parsed = date ? new Date(date) : null;
   const hasDate = parsed && !Number.isNaN(parsed.getTime());
 
