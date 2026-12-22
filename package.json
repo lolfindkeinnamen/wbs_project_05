@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc --noEmit && vite build",
     "lint": "oxlint src vite.config.js",
     "preview": "vite preview"
   },
@@ -25,6 +25,7 @@
     "daisyui": "^5.8.3",
     "oxlint": "^1.80.0",
     "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
     "vite": "^8.2.2"
   }
 }
