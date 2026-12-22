@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ChangeEvent, type FormEvent } from "react";
 import { FormCard, FormField } from "../components/ui/Form.jsx"
 import { getAuthHeaders, API_BASE_URL } from "../lib/auth.js";
 import { useNavigate, useParams } from "react-router";
@@ -11,7 +11,7 @@ import { useNavigate, useParams } from "react-router";
 
 export default function EditEventPage() {
     const [formData, setFormData] = useState({ title: "", description: "", date: "", location: "", latitude: "", longitude: "" })
-    const [error, setError] = useState(null)
+    const [error, setError] = useState<string | null>(null)
     const navigate = useNavigate()
     const { id } = useParams()
     const [isSubmitting, setIsSubmitting] = useState(false)
@@ -37,18 +37,36 @@ export default function EditEventPage() {
         loadEvent();
     }, [id]);
 
-    function handleChange(event) {
+    function handleChange(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
         const name = event.target.name
         const value = event.target.value
 
         setFormData({ ...formData, [name]: value })
     }
 
-    async function handleSubmit(event) {
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
         setIsSubmitting(true)
         try {
-            const response = await fetch(`${API_BASE_URL}/events/${id}`, {method: "PUT", headers:{"Content-Type": "application/json", ...getAuthHeaders()}, body: JSON.stringify({ ...formData, date: formData.date ? new Date(formData.date).toISOString() : formData.date })})
+            const headers = new Headers({
+  "Content-Type": "application/json",
+})
+
+const authHeaders = getAuthHeaders()
+
+if (authHeaders.Authorization) {
+  headers.set("Authorization", authHeaders.Authorization)
+}
+             const response = await fetch(`${API_BASE_URL}/events/${id}`, {
+  method: "PUT",
+  headers,
+  body: JSON.stringify({
+    ...formData,
+    date: formData.date
+      ? new Date(formData.date).toISOString()
+      : formData.date,
+  }),
+})
             if (!response.ok) {
                 setError(`Unable to save event (status ${response.status})`)
                 return
