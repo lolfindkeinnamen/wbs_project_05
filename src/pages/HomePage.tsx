@@ -10,17 +10,28 @@
 // controls, loading state and visible event list in sync with each request.
 
 import { useState, useEffect } from "react";
-import EventCard from "../components/EventCard.jsx"
+import EventCard from "../components/EventCard.js"
 import { API_BASE_URL } from "../lib/auth.js";
+import type { EventT, EventsResponseT } from '../types/event.ts'
+
+
+type PaginationT = {
+
+    currentPage: number,
+    totalPages: number,
+    hasNextPage: boolean,
+    hasPreviousPage: boolean,
+
+};
 
 const HomePage = () => {
 
-    const [events, setEvents] = useState([]);
+    const [events, setEvents] = useState<EventT[]>([]);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
+    const [error, setError] = useState<string | null>(null);
     const [page, setPage] = useState(1);
     // Seiten-Infos aus der letzten erfolgreichen Antwort (null, bis die erste da ist)
-    const [pagination, setPagination] = useState(null);
+    const [pagination, setPagination] = useState<PaginationT | null> (null);
 
     useEffect(() => {
 
@@ -28,7 +39,7 @@ const HomePage = () => {
             try {
                 const res = await fetch(`${API_BASE_URL}/events?page=${page}&limit=10`);
                 if (!res.ok) throw new Error('Laden fehlgeschlagen');
-                const data = await res.json();
+                const data: EventsResponseT = await res.json();
                 setEvents(data.results);          // Liste in den State
                 setPagination({
                     currentPage: data.currentPage,
@@ -37,7 +48,8 @@ const HomePage = () => {
                     hasPreviousPage: data.hasPreviousPage,
                 });
             } catch (err) {
-                setError(err.message);
+              if (err instanceof Error)
+                {setError(err.message)};
             } finally {
                 setLoading(false);                 // fertig, egal ob gut oder schlecht
             }
@@ -49,7 +61,7 @@ const HomePage = () => {
 
     }, [page]);
 
-    const sortedEvents = [...events].sort((a, b) => new Date(a.date) - new Date(b.date));
+    const sortedEvents = [...events].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 
     // Nur der Listenbereich wechselt zwischen Lädt / Fehler / Liste
     let content;
