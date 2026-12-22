@@ -7,9 +7,16 @@
 
 
 import { Link } from 'react-router';
-import EventCardShell from './ui/EventCardShell.jsx'
+import EventCardShell from './ui/EventCardShell.js'
 
-const EventCard = ({event}) => {
+import type {EventT} from '../types/event.ts'
+
+type EventCardT = {
+
+    event: EventT
+};
+
+const EventCard = ({event}: EventCardT) => {
 
     return (
         <Link to={`/events/${event.id}`}>
