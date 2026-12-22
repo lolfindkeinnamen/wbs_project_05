@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react";
-import { FormCard, FormField } from "../components/ui/Form.jsx"
+import { useState, useEffect, type ChangeEvent, type FormEvent } from "react";
+import { FormCard, FormField } from "../components/ui/Form";
 import { getAuthHeaders, API_BASE_URL } from "../lib/auth.js";
 import { useNavigate, useParams } from "react-router";
+import type { EventT } from "../types/event";
 // This file is yours to type. The marker names the requirement so the brief,
 // issue, agent and source file all use the same words.
 
@@ -11,7 +12,7 @@ import { useNavigate, useParams } from "react-router";
 
 export default function EditEventPage() {
     const [formData, setFormData] = useState({ title: "", description: "", date: "", location: "", latitude: "", longitude: "" })
-    const [error, setError] = useState(null)
+    const [error, setError] = useState<string | null>(null)
     const navigate = useNavigate()
     const { id } = useParams()
     const [isSubmitting, setIsSubmitting] = useState(false)
@@ -24,12 +25,18 @@ export default function EditEventPage() {
                 setError(`Unable to load event (status ${response.status})`)
                 return
             }
-            const data = await response.json()
+           const data: EventT = await response.json()
             // The API stores UTC ("...Z"); datetime-local needs local time without a zone.
             const eventDate = new Date(data.date)
             const localDate = new Date(eventDate.getTime() - eventDate.getTimezoneOffset() * 60000).toISOString().slice(0, 16)
-            setFormData({ title: data.title, description: data.description, date: localDate, location: data.location, latitude: data.latitude, longitude: data.longitude })
-
+            setFormData({
+  title: data.title,
+  description: data.description ?? "",
+  date: localDate,
+  location: data.location,
+  latitude: data.latitude?.toString() ?? "",
+  longitude: data.longitude?.toString() ?? "",
+})
             } catch {
                 setError("Server not reachable")
             }
@@ -37,23 +44,40 @@ export default function EditEventPage() {
         loadEvent();
     }, [id]);
 
-    function handleChange(event) {
-        const name = event.target.name
-        const value = event.target.value
+    function handleChange(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+  const name = event.target.name
+  const value = event.target.value
 
-        setFormData({ ...formData, [name]: value })
-    }
-
-    async function handleSubmit(event) {
+  setFormData({ ...formData, [name]: value })
+}
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
         setIsSubmitting(true)
         try {
-            const response = await fetch(`${API_BASE_URL}/events/${id}`, {method: "PUT", headers:{"Content-Type": "application/json", ...getAuthHeaders()}, body: JSON.stringify({ ...formData, date: formData.date ? new Date(formData.date).toISOString() : formData.date })})
+            const headers = new Headers({
+  "Content-Type": "application/json",
+})
+
+const authHeaders = getAuthHeaders()
+
+if (authHeaders.Authorization) {
+  headers.set("Authorization", authHeaders.Authorization)
+}
+             const response = await fetch(`${API_BASE_URL}/events/${id}`, {
+  method: "PUT",
+  headers,
+  body: JSON.stringify({
+    ...formData,
+    date: formData.date
+      ? new Date(formData.date).toISOString()
+      : formData.date,
+  }),
+})
             if (!response.ok) {
                 setError(`Unable to save event (status ${response.status})`)
                 return
             }
-            const savedEvent = await response.json()
+            const savedEvent: EventT = await response.json()
             navigate(`/events/${savedEvent.id}`)
         } catch {
             setError("Server not reachable")
