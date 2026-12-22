@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 // Shared header shell: design only, no routing or auth logic.
 //
 // Props:
@@ -6,13 +7,18 @@
 //            on mobile. Links that get the class "active" are highlighted.
 //   actions  Anything for the right-hand side, e.g. the signed-in user's
 //            name/avatar and a sign-out button, or sign-in/sign-up links.
-
+type AppHeaderProps = {
+  nav?: ReactNode;
+  actions?: ReactNode;
+};
 function closeMenu() {
   // The mobile menu stays open while it has focus; dropping focus closes it.
-  document.activeElement?.blur();
+  if (document.activeElement instanceof HTMLElement) {
+  document.activeElement.blur();
+}
 }
 
-export default function AppHeader({ nav, actions }) {
+export default function AppHeader({ nav, actions }: AppHeaderProps) {
   return (
     <header className="sticky top-0 z-50 px-3 pt-3 sm:px-6">
       <div className="navbar glass rounded-box mx-auto max-w-6xl gap-2 px-3">

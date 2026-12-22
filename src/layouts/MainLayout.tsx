@@ -17,9 +17,9 @@
 //   - Weitergabe an Seiten:    <Outlet context={{ user }} />
 
 import { Link, Outlet } from "react-router";
-import AuthNavButtons from "../components/AuthNavButtons";
-import AppHeader from "../components/ui/AppHeader.jsx";
-import { useAuth } from "../lib/auth";
+import AuthNavButtons from "../components/AuthNavButtons.jsx";
+import AppHeader from "../components/ui/AppHeader";
+import { useAuth } from "../lib/auth.js";
 
 export default function MainLayout() {
   const { user } = useAuth();
