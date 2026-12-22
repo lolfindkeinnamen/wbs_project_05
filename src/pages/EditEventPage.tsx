@@ -77,7 +77,7 @@ if (authHeaders.Authorization) {
                 setError(`Unable to save event (status ${response.status})`)
                 return
             }
-            const savedEvent = await response.json()
+            const savedEvent: EventT = await response.json()
             navigate(`/events/${savedEvent.id}`)
         } catch {
             setError("Server not reachable")
